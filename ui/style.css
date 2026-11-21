@@ -1,0 +1,275 @@
+/* Copyright 2026 Kirill Scherba. All rights reserved.
+   Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
+
+   The module brings its own look but does not fight the shell for width, scrollbars or theme: the
+   theme comes from the shell's own key (localStorage "anytext-theme"), the palette is Bootstrap's. */
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #212529;
+  --muted: #6c757d;
+  --line: #dee2e6;
+  --soft: #f8f9fa;
+  --accent: #0d6efd;
+  --danger: #dc3545;
+  --ok: #198754;
+  --warn: #fd7e14;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #212529;
+  --fg: #dee2e6;
+  --muted: #adb5bd;
+  --line: #495057;
+  --soft: #2b3035;
+  --accent: #0d6efd;
+  --danger: #f16c78;
+  --ok: #4fd18b;
+  --warn: #ffb15c;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* --- the bar --------------------------------------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+
+.title { display: flex; align-items: baseline; gap: 8px; }
+.title .name { font-weight: 600; }
+
+.filters { display: flex; gap: 2px; margin-left: auto; }
+.actions { display: flex; gap: 6px; align-items: center; }
+
+button.text, button.icon {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg);
+  border-radius: 6px;
+  padding: 5px 10px;
+  cursor: pointer;
+  line-height: 1.1;
+}
+
+button.icon { padding: 5px 9px; font-size: 16px; }
+button.text:hover, button.icon:hover { background: var(--soft); border-color: var(--line); }
+button.text.active { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: var(--line); font-weight: 600; }
+button.text.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.text.primary:hover { filter: brightness(1.08); }
+button.text.danger { color: var(--danger); }
+button.text:disabled, button.icon:disabled { opacity: 0.45; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.muted { color: var(--muted); font-size: 12px; }
+
+/* --- the notice ------------------------------------------------------------------------------ */
+
+.notice {
+  margin: 8px 12px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--danger);
+  border-radius: 8px;
+  color: var(--danger);
+  font-size: 13px;
+  white-space: pre-wrap;
+  flex: 0 0 auto;
+}
+
+/* --- the two panes --------------------------------------------------------------------------- */
+
+main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; grid-template-rows: auto auto; overflow: auto; }
+  .journal { border-left: none !important; border-top: 1px solid var(--line); }
+}
+
+.tasks { overflow: auto; padding: 10px 12px 20px; }
+
+.journal {
+  overflow: auto;
+  border-left: 1px solid var(--line);
+  padding: 10px 12px 20px;
+}
+
+.journal h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 2px 0 8px;
+}
+
+/* --- a task ---------------------------------------------------------------------------------- */
+
+.task {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: var(--bg);
+}
+
+.task.off { opacity: 0.62; }
+
+.task .head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.task .name { font-weight: 600; flex: 1 1 auto; min-width: 0; }
+.task .meta { color: var(--muted); font-size: 12px; display: flex; gap: 10px; flex-wrap: wrap; margin-top: 3px; }
+
+.task .action {
+  margin-top: 6px;
+  white-space: pre-wrap;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--fg) 88%, var(--bg));
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.task .action.open, .run .result.open { display: block; -webkit-line-clamp: unset; cursor: zoom-out; }
+.task .action:not(.open), .run .result:not(.open) { cursor: zoom-in; }
+
+.task .result {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.task .buttons { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+
+.badge {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.badge.pending { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.badge.running { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.badge.done { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.badge.failed { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--line)); }
+.badge.off { color: var(--muted); }
+
+/* --- the journal ----------------------------------------------------------------------------- */
+
+.run {
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+
+.run .head { display: flex; gap: 8px; align-items: baseline; }
+.run .when { color: var(--muted); font-size: 12px; flex: 0 0 auto; white-space: nowrap; }
+.run .name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.run .result {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.run .result.open { display: block; -webkit-line-clamp: unset; cursor: zoom-out; }
+
+.empty { color: var(--muted); padding: 16px 4px; }
+
+/* --- the editor ------------------------------------------------------------------------------ */
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+  width: min(560px, calc(100vw - 40px));
+  max-height: calc(100vh - 60px);
+  overflow: auto;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+dialog h2 { margin: 0 0 12px; font-size: 16px; }
+
+.field { display: block; margin-bottom: 10px; min-width: 0; }
+.field > span:first-child { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.field textarea { resize: vertical; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.check { display: flex; align-items: center; gap: 8px; margin: 4px 0 10px; }
+.check input { accent-color: var(--accent); }
+.error { color: var(--danger); font-size: 13px; margin: 8px 0; white-space: pre-wrap; }
+.buttons { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.spacer { flex: 1 1 auto; }
+
+/* --- the footer ------------------------------------------------------------------------------ */
+
+.foot {
+  flex: 0 0 auto;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
