@@ -1,0 +1,28 @@
+{
+  "id": "tasks",
+  "names": {
+    "ru": "Задачи",
+    "en": "Tasks"
+  },
+  "description": {
+    "ru": "Расписание установки: что запланировано, когда сработает и что вышло",
+    "en": "The installation's schedule: what is planned, when it runs and what came out"
+  },
+  "category": "tools",
+  "binary": "anytext-tasks",
+  "addr": "127.0.0.1:7850",
+  "args": [
+    "-addr",
+    "127.0.0.1:7850"
+  ],
+  "ui": "ui",
+  "auto_start": true,
+  "strip": true,
+  "platforms": [
+    "linux-amd64",
+    "linux-arm64",
+    "windows-amd64",
+    "darwin-arm64",
+    "darwin-amd64"
+  ]
+}
