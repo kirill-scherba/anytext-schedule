@@ -26,9 +26,9 @@ let lang = storedLang()
 
 const STRINGS = {
   ru: {
-    tasks: 'Задачи', journal: 'Журнал', all: 'Все', active: 'Активные', paused: 'На паузе',
+    tasks: 'Расписание', journal: 'Журнал', all: 'Все', active: 'Активные', paused: 'На паузе',
     refresh: 'Обновить',
-    failed: 'С ошибкой', newTask: '+ Задача', newTaskTitle: 'Новая задача', editTaskTitle: 'Задача',
+    failed: 'С ошибкой', newTask: '+ Задание', newTaskTitle: 'Новое задание', editTaskTitle: 'Задание',
     title: 'Название', action: 'Что делать', when: 'Когда', every: 'Повтор',
     once: 'однократно', week: 'неделя', custom: 'свой', everyCustom: 'Свой повтор',
     agent: 'Агент', model: 'Модель', enabled: 'Включена',
@@ -37,7 +37,7 @@ const STRINGS = {
     statusPending: 'ждёт', statusRunning: 'выполняется', statusDone: 'готово', statusFailed: 'ошибка',
     statusOff: 'на паузе',
     next: 'запуск', noNext: 'время не задано', runsCount: 'запусков',
-    noTasks: 'Задач пока нет. Агент создаёт их сам, а вы — кнопкой «+ Задача».',
+    noTasks: 'Заданий пока нет. Агент создаёт их сам, а вы — кнопкой «+ Задание».',
     noRuns: 'Журнал пуст', nothingPaused: 'На паузе ничего нет',
     noFailed: 'Ошибок нет', noActive: 'Активных задач нет',
     reach: 'Установка не отвечает', needAction: 'Нужно, что именно делать',

@@ -1,4 +1,4 @@
-# anytext-tasks — the tasks module of AnyText
+# anytext-schedule — the schedule module of AnyText
 
 A screen over the installation's own clock: what is scheduled, when it will run, what came out last
 time, and the buttons to run, pause, edit or delete a task. The tasks themselves live inside AnyText —

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <base href="{{.Prefix}}/" />
-  <title>Задачи</title>
+  <title>Расписание</title>
   <!-- The styles and the script are inside the page: an iframe cannot put the account token on a
        <link> or a <script src>, and through the relay those requests are refused. -->
   <style>{{.Style}}</style>
@@ -12,7 +12,7 @@
 <body>
   <header class="topbar">
     <div class="title">
-      <span class="name" data-i18n="tasks">Задачи</span>
+      <span class="name" data-i18n="tasks">Расписание</span>
       <span class="muted" id="owner"></span>
     </div>
     <div class="filters" id="filters">
@@ -22,7 +22,7 @@
       <button type="button" class="text" data-filter="failed" data-i18n="failed">С ошибкой</button>
     </div>
     <div class="actions">
-      <button type="button" class="text primary" id="new" data-i18n="newTask">+ Задача</button>
+      <button type="button" class="text primary" id="new" data-i18n="newTask">+ Задание</button>
       <button type="button" class="text" id="refresh" data-i18n-title="refresh" data-i18n="refresh">Обновить</button>
     </div>
   </header>

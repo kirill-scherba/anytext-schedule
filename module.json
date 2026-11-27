@@ -1,15 +1,15 @@
 {
-  "id": "tasks",
+  "id": "schedule",
   "names": {
-    "ru": "Задачи",
-    "en": "Tasks"
+    "ru": "Расписание",
+    "en": "Schedule"
   },
   "description": {
     "ru": "Расписание установки: что запланировано, когда сработает и что вышло",
     "en": "The installation's schedule: what is planned, when it runs and what came out"
   },
   "category": "tools",
-  "binary": "anytext-tasks",
+  "binary": "anytext-schedule",
   "addr": "127.0.0.1:7850",
   "args": [
     "-addr",
