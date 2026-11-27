@@ -26,7 +26,7 @@ let lang = storedLang()
 
 const STRINGS = {
   ru: {
-    tasks: 'Расписание', journal: 'Журнал', all: 'Все', active: 'Активные', paused: 'На паузе',
+    tasks: 'Расписание агента', journal: 'Журнал', all: 'Все', active: 'Активные', paused: 'На паузе',
     refresh: 'Обновить',
     failed: 'С ошибкой', newTask: '+ Задание', newTaskTitle: 'Новое задание', editTaskTitle: 'Задание',
     title: 'Название', action: 'Что делать', when: 'Когда', every: 'Повтор',
@@ -47,7 +47,7 @@ const STRINGS = {
     every4: 'каждый', owner: 'установка', task: 'задача',
   },
   en: {
-    tasks: 'Tasks', journal: 'Journal', all: 'All', active: 'Active', paused: 'Paused',
+    tasks: 'Agent schedule', journal: 'Journal', all: 'All', active: 'Active', paused: 'Paused',
     refresh: 'Refresh',
     failed: 'Failed', newTask: '+ Task', newTaskTitle: 'New task', editTaskTitle: 'Task',
     title: 'Title', action: 'What to do', when: 'When', every: 'Repeat',
